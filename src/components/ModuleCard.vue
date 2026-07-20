@@ -4,7 +4,10 @@
     class="module-card" :style="{ '--card-accent': accentColor }">
     <div class="card-accent-bar"></div>
     <div class="card-body">
-      <h3 class="card-name">{{ module.name }}</h3>
+      <div class="card-header">
+        <h3 class="card-name">{{ module.name }}</h3>
+        <span v-if="module.status" :class="['status-badge', statusClass]">{{ statusLabel }}</span>
+      </div>
       <p class="card-desc">{{ module.description }}</p>
       <div class="card-footer">
         <span class="products-tags">
@@ -49,6 +52,16 @@ const accentColor = computed(() => {
   const hash = props.module.name.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)
   return accents[hash % accents.length]
 })
+
+const statusMap = {
+  building: '在建中',
+  completed: '已完成',
+  launched: '新上线'
+}
+
+const statusLabel = computed(() => statusMap[props.module.status] || '')
+
+const statusClass = computed(() => `status-${props.module.status}`)
 </script>
 
 <style scoped>
@@ -95,13 +108,46 @@ const accentColor = computed(() => {
   z-index: 1;
 }
 
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
 .card-name {
   font-size: 15px;
   font-weight: 700;
   color: var(--color-text);
   line-height: 1.4;
-  margin-bottom: 8px;
   transition: color var(--transition-base);
+  flex: 1;
+}
+
+.status-badge {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.status-building {
+  background: rgba(251, 191, 36, 0.12);
+  color: #92400e;
+}
+
+.status-completed {
+  background: rgba(59, 130, 246, 0.1);
+  color: #1e40af;
+}
+
+.status-launched {
+  background: rgba(16, 185, 129, 0.1);
+  color: #065f46;
 }
 
 .module-card:hover .card-name {
