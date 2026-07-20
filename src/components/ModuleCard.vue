@@ -1,113 +1,195 @@
 <template>
-  <a :href="module.link" target="_blank" rel="noopener noreferrer" class="module-card">
-    <h3 class="card-name">{{ module.name }}</h3>
-    <p class="card-desc">{{ module.description }}</p>
-    <div class="card-footer">
-      <span class="products-tags">
-        <span
-          v-for="p in module.products.split(' · ')"
-          :key="p"
-          class="product-tag"
-        >{{ p }}</span>
-      </span>
-      <span class="detail-link">
-        查看详情
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="detail-arrow">
-          <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-      </span>
+  <a :href="module.link" target="_blank" rel="noopener noreferrer" class="module-card" :style="{ '--card-accent': accentColor }">
+    <div class="card-accent-bar"></div>
+    <div class="card-body">
+      <h3 class="card-name">{{ module.name }}</h3>
+      <p class="card-desc">{{ module.description }}</p>
+      <div class="card-footer">
+        <span class="products-tags">
+          <span
+            v-for="p in module.products.split(' · ')"
+            :key="p"
+            class="product-tag"
+          >{{ p }}</span>
+        </span>
+        <span class="detail-link">
+          查看详情
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="detail-arrow">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </span>
+      </div>
     </div>
+    <div class="card-glow"></div>
   </a>
 </template>
 
 <script setup>
-defineProps({
-  module: {
-    type: Object,
-    required: true
-  }
+import { computed } from 'vue'
+
+const props = defineProps({
+  module: { type: Object, required: true }
+})
+
+const accents = [
+  'linear-gradient(135deg, #14b8a6, #0d9488)',
+  'linear-gradient(135deg, #6366f1, #4f46e5)',
+  'linear-gradient(135deg, #f59e0b, #d97706)',
+  'linear-gradient(135deg, #3b82f6, #2563eb)',
+  'linear-gradient(135deg, #ec4899, #db2777)',
+  'linear-gradient(135deg, #8b5cf6, #7c3aed)',
+  'linear-gradient(135deg, #10b981, #059669)',
+  'linear-gradient(135deg, #f97316, #ea580c)',
+  'linear-gradient(135deg, #06b6d4, #0891b2)'
+]
+
+const accentColor = computed(() => {
+  const hash = props.module.name.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)
+  return accents[hash % accents.length]
 })
 </script>
 
 <style scoped>
 .module-card {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  background: #fff;
-  border-radius: 14px;
-  padding: 24px;
-  border: 1px solid #e8ecf1;
-  transition: all 0.3s ease;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: all var(--transition-slow);
   cursor: pointer;
   text-decoration: none;
+  isolation: isolate;
 }
 
 .module-card:hover {
-  border-color: #2dd4bf;
-  box-shadow: 0 12px 36px rgba(45, 212, 191, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
-  transform: translateY(-3px);
+  border-color: transparent;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-accent-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--card-accent);
+  border-radius: 0 2px 2px 0;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.module-card:hover .card-accent-bar {
+  opacity: 1;
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px;
+  z-index: 1;
 }
 
 .card-name {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-text);
   line-height: 1.4;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  transition: color var(--transition-base);
+}
+
+.module-card:hover .card-name {
+  background: var(--card-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .card-desc {
-  font-size: 13px;
-  color: #64748b;
-  line-height: 1.75;
-  margin-bottom: 16px;
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: 14px;
   flex: 1;
 }
 
 .card-footer {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 14px;
-  border-top: 1px solid #f1f5f9;
+  gap: 10px;
+  margin-top: auto;
 }
 
 .products-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
 }
 
 .product-tag {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
-  color: #64748b;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  padding: 3px 10px;
+  color: var(--color-text-muted);
+  background: var(--color-bg-alt);
+  border-radius: 5px;
+  padding: 2px 8px;
   white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.module-card:hover .product-tag {
+  color: var(--color-text-secondary);
+  background: var(--color-border-light);
 }
 
 .detail-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: 5px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: #0d9488;
+  color: var(--color-primary);
   white-space: nowrap;
   flex-shrink: 0;
-  transition: gap 0.25s ease;
+  transition: all var(--transition-base);
+  opacity: 0.75;
+  padding-bottom: 2px;
 }
 
 .module-card:hover .detail-link {
-  gap: 10px;
+  opacity: 1;
+  gap: 8px;
 }
 
 .detail-arrow {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
+  transition: transform var(--transition-base);
+}
+
+.module-card:hover .detail-arrow {
+  transform: translateX(2px);
+}
+
+.card-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-lg);
+  background: var(--card-accent);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity var(--transition-slow);
+  filter: blur(8px);
+}
+
+.module-card:hover .card-glow {
+  opacity: 0.06;
 }
 </style>

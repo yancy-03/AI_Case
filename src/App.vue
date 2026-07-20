@@ -78,53 +78,58 @@ function scrollToSection(key) {
 .app-content {
   flex: 1;
   min-width: 0;
-  background: #f1f5f9;
+  background: var(--color-bg);
   overflow-y: auto;
   height: 100vh;
   scroll-behavior: smooth;
 }
 
 .section-group {
-  margin: 0 32px 32px;
-  border-radius: 16px;
+  margin: 0 28px 28px;
+  border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-base);
+}
+
+.section-group:hover {
+  box-shadow: var(--shadow-md);
 }
 
 .section-group:first-child {
-  margin-top: 32px;
+  margin-top: 28px;
 }
 
 .section-topbar {
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .section-header {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 22px 28px;
+  padding: 20px 28px;
 }
 
 .section-accent {
-  width: 4px;
-  height: 24px;
-  border-radius: 2px;
+  width: 5px;
+  height: 28px;
+  border-radius: 3px;
   flex-shrink: 0;
 }
 
 .section-title {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
-  color: #0f172a;
-  letter-spacing: 0.3px;
+  color: var(--color-text);
+  letter-spacing: -0.2px;
 }
 
 .grid-container {
-  padding: 24px 28px 28px;
+  padding: 20px 28px 28px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  background: #f8fafc;
+  gap: 16px;
+  background: var(--color-bg-alt);
 }
 </style>
