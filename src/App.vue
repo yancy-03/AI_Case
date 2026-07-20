@@ -1,9 +1,14 @@
 <template>
   <div class="app-layout">
-    <Sidebar :activeKey="activeKey" @nav-click="scrollToSection" />
+    <Sidebar
+      :activeKey="activeKey"
+      :perspective="perspective"
+      @nav-click="scrollToSection"
+      @perspective-change="switchPerspective"
+    />
     <main class="app-content" ref="mainContent">
       <section
-        v-for="(group, idx) in allGroups"
+        v-for="(group, idx) in currentGroups"
         :key="group.key"
         :id="group.key"
         class="section-group"
@@ -28,13 +33,15 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import Sidebar from './components/Sidebar.vue'
 import ModuleCard from './components/ModuleCard.vue'
 import { pages } from './data/modules.js'
+import { userPages } from './data/Modules2.js'
 
 const mainContent = ref(null)
 const activeKey = ref('portal')
+const perspective = ref('dev')
 
 const accents = [
   'linear-gradient(135deg, #14b8a6, #0d9488)',
@@ -48,7 +55,7 @@ const accents = [
   'linear-gradient(135deg, #06b6d4, #0891b2)'
 ]
 
-const allGroups = [
+const devGroups = [
   { key: 'portal', title: pages.portal.title, modules: pages.portal.modules, columns: pages.portal.columns },
   { key: 'agent', title: pages.agent.title, modules: pages.agent.modules, columns: pages.agent.columns },
   { key: 'gateway', title: pages.gateway.title, modules: pages.gateway.modules, columns: pages.gateway.columns },
@@ -59,6 +66,30 @@ const allGroups = [
   { key: 'operations', title: pages.operations.title, modules: pages.operations.modules, columns: pages.operations.columns },
   { key: 'infra', title: pages.infra.title, modules: pages.infra.modules, columns: pages.infra.columns }
 ]
+
+const userGroups = [
+  { key: 'access', title: userPages.access.title, modules: userPages.access.modules, columns: userPages.access.columns },
+  { key: 'cost', title: userPages.cost.title, modules: userPages.cost.modules, columns: userPages.cost.columns },
+  { key: 'audit', title: userPages.audit.title, modules: userPages.audit.modules, columns: userPages.audit.columns },
+  { key: 'quality', title: userPages.quality.title, modules: userPages.quality.modules, columns: userPages.quality.columns },
+  { key: 'compliance', title: userPages.compliance.title, modules: userPages.compliance.modules, columns: userPages.compliance.columns },
+  { key: 'data-gov', title: userPages['data-gov'].title, modules: userPages['data-gov'].modules, columns: userPages['data-gov'].columns },
+  { key: 'change', title: userPages.change.title, modules: userPages.change.modules, columns: userPages.change.columns },
+  { key: 'ops-gov', title: userPages['ops-gov'].title, modules: userPages['ops-gov'].modules, columns: userPages['ops-gov'].columns }
+]
+
+const currentGroups = computed(() => perspective.value === 'user' ? userGroups : devGroups)
+
+function switchPerspective(p) {
+  perspective.value = p
+  // Reset activeKey to first item of the new perspective
+  const firstKey = p === 'user' ? 'access' : 'portal'
+  activeKey.value = firstKey
+  // Scroll to top
+  if (mainContent.value) {
+    mainContent.value.scrollTop = 0
+  }
+}
 
 function scrollToSection(key) {
   activeKey.value = key

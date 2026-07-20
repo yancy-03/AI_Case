@@ -1,5 +1,7 @@
 <template>
-  <a :href="module.link" target="_blank" rel="noopener noreferrer" class="module-card" :style="{ '--card-accent': accentColor }">
+  <component :is="module.link ? 'a' : 'div'"
+    v-bind="module.link ? { href: module.link, target: '_blank', rel: 'noopener noreferrer' } : {}"
+    class="module-card" :style="{ '--card-accent': accentColor }">
     <div class="card-accent-bar"></div>
     <div class="card-body">
       <h3 class="card-name">{{ module.name }}</h3>
@@ -21,7 +23,7 @@
       </div>
     </div>
     <div class="card-glow"></div>
-  </a>
+  </component>
 </template>
 
 <script setup>

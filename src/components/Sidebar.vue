@@ -13,6 +13,16 @@
         <span class="sidebar-subtitle">Enterprise Platform</span>
       </div>
     </div>
+    <div class="perspective-toggle">
+      <button
+        :class="['toggle-btn', { active: perspective === 'dev' }]"
+        @click="$emit('perspective-change', 'dev')"
+      >用户</button>
+      <button
+        :class="['toggle-btn', { active: perspective === 'user' }]"
+        @click="$emit('perspective-change', 'user')"
+      >治理能力</button>
+    </div>
     <nav class="sidebar-nav">
       <div v-for="group in navGroups" :key="group.title" class="nav-group">
         <div class="nav-group-title">{{ group.title }}</div>
@@ -36,13 +46,17 @@
 </template>
 
 <script setup>
-defineProps({
-  activeKey: { type: String, default: 'portal' }
+import { computed } from 'vue'
+import { userNavGroups } from '../data/Modules2.js'
+
+const props = defineProps({
+  activeKey: { type: String, default: 'portal' },
+  perspective: { type: String, default: 'dev' }
 })
 
-defineEmits(['nav-click'])
+const emit = defineEmits(['nav-click', 'perspective-change'])
 
-const navGroups = [
+const devGroups = [
   {
     title: '体验与管理层',
     items: [
@@ -114,6 +128,8 @@ const navGroups = [
     ]
   }
 ]
+
+const navGroups = computed(() => props.perspective === 'user' ? userNavGroups : devGroups)
 </script>
 
 <style scoped>
@@ -173,6 +189,39 @@ const navGroups = [
   color: var(--color-text-muted);
   letter-spacing: 1.5px;
   text-transform: uppercase;
+}
+
+.perspective-toggle {
+  display: flex;
+  margin: 4px 14px;
+  padding: 3px;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-sm);
+  gap: 2px;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 8px 0;
+  border: none;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--color-text-muted);
+  transition: all 0.25s ease;
+  letter-spacing: 0.3px;
+}
+
+.toggle-btn:hover {
+  color: var(--color-text-secondary);
+}
+
+.toggle-btn.active {
+  background: #fff;
+  color: var(--color-primary-dark);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
 }
 
 .sidebar-nav {
